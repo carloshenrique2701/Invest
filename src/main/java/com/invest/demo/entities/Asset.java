@@ -8,6 +8,7 @@ import lombok.Setter;
 
 import java.time.Instant;
 import java.time.LocalDate;
+import java.util.List;
 
 @Getter
 @Setter
@@ -21,7 +22,7 @@ public class Asset {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "holiday_name")
+    @Column(name = "asset_name")
     private String name;
 
     @Column(name = "category")
@@ -35,6 +36,5 @@ public class Asset {
 
     @Column(name = "ticker_code")
     private String tickerCode;
-
 
 }

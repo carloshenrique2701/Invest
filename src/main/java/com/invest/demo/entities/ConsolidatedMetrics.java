@@ -45,5 +45,8 @@ public class ConsolidatedMetrics {
     @Column(name = "update_dt")
     private Instant updateDate;
 
+    @OneToOne
+    @JoinColumn(name = "asset_id")
+    private Asset asset;
 
 }

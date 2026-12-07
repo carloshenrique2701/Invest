@@ -42,4 +42,8 @@ public class DailyQuotesHistory {
     @Column(name = "rolling_volatility_21d")
     private BigDecimal rollingVolatility;
 
+    @ManyToOne
+    @JoinColumn(name = "asset_id")
+    private Asset asset;
+
 }

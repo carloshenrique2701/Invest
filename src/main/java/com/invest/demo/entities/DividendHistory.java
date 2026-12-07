@@ -30,4 +30,8 @@ public class DividendHistory {
     @Column(name = "distribution_type")
     private String distributionType;
 
+    @ManyToOne
+    @JoinColumn(name = "asset_id")
+    private Asset asset;
+
 }
