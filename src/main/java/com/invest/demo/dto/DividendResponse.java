@@ -1,5 +1,7 @@
 package com.invest.demo.dto;
 
+import com.invest.demo.entities.DividendHistory;
+
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
@@ -9,4 +11,13 @@ public record DividendResponse(
         BigDecimal amountPerShare,
         String distributionType
 ) {
+
+    public static DividendResponse fromEntity(DividendHistory entity) {
+        return entity == null ? null : new DividendResponse(
+                entity.getExDividendDate(),
+                entity.getAmountPerShare(),
+                entity.getDistributionType()
+        );
+    }
+
 }

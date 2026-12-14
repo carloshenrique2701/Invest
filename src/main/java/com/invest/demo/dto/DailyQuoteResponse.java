@@ -1,5 +1,7 @@
 package com.invest.demo.dto;
 
+import com.invest.demo.entities.DailyQuotesHistory;
+
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
@@ -13,4 +15,17 @@ public record DailyQuoteResponse(
         BigDecimal dailyDrawdown,
         BigDecimal rollingVolatility21d
 ) {
+
+    public static DailyQuoteResponse fromEntity(DailyQuotesHistory entity) {
+        return entity == null ? null : new DailyQuoteResponse(
+                entity.getTradingDate(),
+                entity.getClosePrice(),
+                entity.getAdjustedPrice(),
+                entity.getDailyTradedAnnual(),
+                entity.getLogReturn(),
+                entity.getDailyDrawdown(),
+                entity.getRollingVolatility()
+        );
+    }
+
 }

@@ -1,5 +1,7 @@
 package com.invest.demo.dto;
 
+import com.invest.demo.entities.Asset;
+
 import java.time.Instant;
 import java.time.LocalDate;
 
@@ -11,4 +13,15 @@ public record AssetDetailResponse(
         LocalDate maturityDate,
         Instant lastUpdate
 ) {
+
+    public static AssetDetailResponse fromEntity(Asset entity) {
+
+        return entity == null ? null : new AssetDetailResponse(
+                entity.getTickerCode(),
+                entity.getName(),
+                entity.getCategory(),
+                entity.getMaturityDate(),
+                entity.getLastUpdate()
+        );
+    }
 }
