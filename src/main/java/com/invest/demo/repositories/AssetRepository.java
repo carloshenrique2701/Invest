@@ -9,4 +9,5 @@ import java.util.Optional;
 public interface AssetRepository extends JpaRepository<Asset, Long> {
     Optional<Asset> findByTickerCode(String tickerCode);
     List<Asset> findByCategory(String category);
+    boolean existsByTickerCode(String tickerCode);
 }
